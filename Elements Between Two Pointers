@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[6] = {2, 4, 6, 8, 10, 12};
+
+    int *p = &a[1];
+    int *q = &a[5];
+
+    printf("Pointer Difference = %td", q-p);
+
+    return 0;
+}
