@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[200];
+    char *left, *right;
+    int flag = 1;
+
+    printf("Enter a string: ");
+    scanf(" %199[^\n]", str);
+
+    left = str;
+    right = str + strlen(str);
+
+    if(right > left)
+        right--;
+
+    while(left < right)
+    {
+        if(tolower((unsigned char)*left) !=
+           tolower((unsigned char)*right))
+        {
+            flag = 0;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if(flag)
+        printf("Palindrome String");
+    else
+        printf("Not Palindrome String");
+
+    return 0;
+}
