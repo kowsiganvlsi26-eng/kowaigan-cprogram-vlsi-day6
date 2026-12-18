@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char str[300];
+    char *p;
+    int v = 0, c = 0, d = 0, s = 0, other = 0;
+
+    printf("Enter a string: ");
+    scanf(" %299[^\n]", str);
+
+    for(p = str; *p; p++)
+    {
+        unsigned char ch = (unsigned char)*p;
+
+        if(isalpha(ch))
+        {
+            char x = (char)tolower(ch);
+
+            if(x=='a'||x=='e'||x=='i'||x=='o'||x=='u')
+                v++;
+            else
+                c++;
+        }
+        else if(isdigit(ch))
+            d++;
+        else if(isspace(ch))
+            s++;
+        else
+            other++;
+    }
+
+    printf("Vowels = %d\n", v);
+    printf("Consonants = %d\n", c);
+    printf("Digits = %d\n", d);
+    printf("Spaces = %d\n", s);
+    printf("Special Characters = %d", other);
+
+    return 0;
+}
