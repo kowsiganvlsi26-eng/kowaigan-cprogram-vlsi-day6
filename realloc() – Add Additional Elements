@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, m, i;
+    int *a, *temp;
+
+    printf("Enter initial count and additional count: ");
+    scanf("%d%d", &n, &m);
+
+    if(n <= 0 || m < 0)
+        return 1;
+
+    a = (int *)malloc(n * sizeof(int));
+
+    if(a == NULL)
+        return 1;
+
+    printf("Enter initial elements: ");
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    temp = (int *)realloc(a, (n+m) * sizeof(int));
+
+    if(temp == NULL)
+    {
+        free(a);
+        printf("Memory Reallocation Failed");
+        return 1;
+    }
+
+    a = temp;
+
+    printf("Enter additional elements: ");
+
+    for(i = n; i < n+m; i++)
+        scanf("%d", &a[i]);
+
+    printf("All Elements: ");
+
+    for(i = 0; i < n+m; i++)
+        printf("%d ", a[i]);
+
+    free(a);
+
+    return 0;
+}
