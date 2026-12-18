@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[5] = {5, 10, 15, 20, 25};
+    int *p = a;
+    int i;
+
+    for(i = 0; i < 5; i++)
+    {
+        printf("a[%d] = %d\n", i, a[i]);
+        printf("Pointer = %d\n", *(p+i));
+    }
+
+    return 0;
+}
