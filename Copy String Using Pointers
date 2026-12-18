@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main()
+{
+    char source[200], destination[200];
+    char *s = source;
+    char *d = destination;
+
+    printf("Enter a string: ");
+    scanf(" %199[^\n]", source);
+
+    while((*d++ = *s++) != '\0')
+    {
+    }
+
+    printf("Copied String = %s", destination);
+
+    return 0;
+}
