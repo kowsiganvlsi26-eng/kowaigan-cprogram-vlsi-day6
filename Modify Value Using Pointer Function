@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+void modify(int *p)
+{
+    *p = *p + 10;
+}
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    modify(&n);
+
+    printf("Modified Value = %d", n);
+
+    return 0;
+}
